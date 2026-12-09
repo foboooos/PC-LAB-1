@@ -51,6 +51,8 @@ class AnalisisIndividual(EtapaPipeline[list[Experimento], list[Experimento]]):
             return {}
 
         segmentos = trayectoria.calcular_segmentos(fps)
+        if not segmentos:
+            return {}
         velocidades = [v for _, _, v in segmentos]
         distancia = trayectoria.calcular_distancia_total()
         desplazamiento = trayectoria.calcular_desplazamiento()
@@ -58,6 +60,7 @@ class AnalisisIndividual(EtapaPipeline[list[Experimento], list[Experimento]]):
 
         detenciones = self._detectar_detenciones(trayectoria, fps)
         tiempo_detenido = sum((fin - ini) / fps for ini, fin in detenciones)
+        tiempo_observado = sum((b.frame - a.frame) / fps for a, b, _ in segmentos)
 
         return {
             "x_inicial": obs[0].x,
@@ -73,8 +76,9 @@ class AnalisisIndividual(EtapaPipeline[list[Experimento], list[Experimento]]):
             "n_detenciones": len(detenciones),
             "tiempo_detenido_s": tiempo_detenido,
             "porcentaje_detenido": (
-                100 * tiempo_detenido / tiempo_total if tiempo_total > 0 else 0.0
+                100 * tiempo_detenido / tiempo_observado if tiempo_observado > 0 else 0.0
             ),
+            "tiempo_observado_s": tiempo_observado,
         }
 
     def _detectar_detenciones(
@@ -86,6 +90,9 @@ class AnalisisIndividual(EtapaPipeline[list[Experimento], list[Experimento]]):
         intervalos = []
         inicio = fin = None
         for a, b, v in trayectoria.calcular_segmentos(fps):
+            if inicio is not None and a.frame != fin:
+                intervalos.append((inicio, fin))
+                inicio = None
             if v < UMBRAL_VELOCIDAD:
                 if inicio is None:
                     inicio = a.frame

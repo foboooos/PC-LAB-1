@@ -1,72 +1,63 @@
 """Etapa de carga de varios experimentos."""
 
+import math
+from io import StringIO
 from pathlib import Path
 
+import pandas as pd
+
 from models.experimento import Experimento
-from models.observacion import Observacion
 from pipeline.contexto import ContextoPipeline
 from pipeline.etapa import EtapaPipeline
 
+COLUMNAS = ["id_peaton", "frame", "x", "y", "z"]
+
 
 class CargaExperimentos(EtapaPipeline[None, list[Experimento]]):
-    """Carga una colección de experimentos desde la ruta configurada."""
-
-    def ejecutar(
-        self,
-        entrada: None,
-        contexto: ContextoPipeline,
-    ) -> list[Experimento]:
-        """Carga los experimentos indicados por la configuración."""
-        experimentos = self._cargar_experimentos(contexto.ruta_entrada)
-
-
-        for experimento in experimentos:
+    def ejecutar(self, entrada: None, contexto: ContextoPipeline) -> list[Experimento]:
+        ruta = contexto.ruta_entrada
+        archivos = sorted(ruta.glob("*.txt")) if ruta.is_dir() else [ruta]
+        if not archivos:
+            raise ValueError(f"{ruta}: no contiene archivos .txt.")
+        experimentos = []
+        for archivo in archivos:
+            experimento = self._leer_archivo(archivo)
             if experimento.fps is None:
                 experimento.fps = contexto.fps
-
+            if experimento.fps is None or not math.isfinite(experimento.fps) or experimento.fps <= 0:
+                raise ValueError(f"{archivo}: se requieren FPS finitos y positivos; revisa el encabezado o --fps.")
+            experimentos.append(experimento)
         print(f"  Experimentos cargados: {len(experimentos)}")
         return experimentos
 
-    def _cargar_experimentos(self, ruta_entrada: Path) -> list[Experimento]:
-        """Carga los experimentos disponibles en la ruta recibida."""
-        if ruta_entrada.is_dir():
-            archivos = sorted(ruta_entrada.glob("*.txt"))
-        else:
-            archivos = [ruta_entrada]
-        return [self._leer_archivo(archivo) for archivo in archivos]
-
     def _leer_archivo(self, ruta: Path) -> Experimento:
-        """Lee un archivo de datos y lo convierte en un Experimento."""
-        observaciones = []
+        filas = []
+        lineas = []
+        rechazos = []
         fps = None
-
-        with open(ruta, encoding="utf-8") as archivo:
-            for linea in archivo:
-                linea = linea.strip()
-                if not linea:
+        with ruta.open(encoding="utf-8") as archivo:
+            for numero, texto in enumerate(archivo, 1):
+                texto = texto.strip()
+                if not texto:
                     continue
-
-
-                if linea.startswith("#"):
-                    if "framerate" in linea:
-                        fps = float(linea.split(":")[1].split()[0])
+                if texto.startswith("#"):
+                    if "framerate" in texto.lower():
+                        try:
+                            fps = float(texto.split(":", 1)[1].split()[0])
+                        except (ValueError, IndexError) as error:
+                            raise ValueError(f"{ruta}:{numero}: encabezado de FPS inválido.") from error
                     continue
-
-
-                partes = linea.split()
-                if len(partes) != 5:
+                if len(texto.split()) != len(COLUMNAS):
+                    rechazos.append({"linea": numero, "motivo": "cantidad_campos"})
                     continue
-                try:
-                    observaciones.append(
-                        Observacion(
-                            int(partes[0]),
-                            int(partes[1]),
-                            float(partes[2]),
-                            float(partes[3]),
-                            float(partes[4]),
-                        )
-                    )
-                except ValueError:
-                    continue
-
-        return Experimento(nombre=ruta.stem, observaciones=observaciones, fps=fps)
+                filas.append(texto)
+                lineas.append(numero)
+        if not filas:
+            raise ValueError(f"{ruta}: no contiene filas con cinco campos.")
+        datos = pd.read_csv(StringIO("\n".join(filas)), sep=r"\s+", names=COLUMNAS, dtype=str)
+        datos = datos.apply(pd.to_numeric, errors="coerce")
+        datos["linea"] = lineas
+        return Experimento(
+            nombre=ruta.stem, fps=fps, datos=datos,
+            validacion={"filas_entrada": len(filas) + len(rechazos), "rechazos": rechazos},
+        )

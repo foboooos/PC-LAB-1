@@ -1,6 +1,7 @@
 """Modelo básico de una trayectoria peatonal."""
 
 import math
+import numpy as np
 from dataclasses import dataclass, field
 
 from .observacion import Observacion
@@ -15,8 +16,11 @@ class Trayectoria:
 
     def calcular_distancia_total(self) -> float:
         """Suma de las distancias entre posiciones consecutivas."""
-        pares = zip(self.observaciones, self.observaciones[1:])
-        return sum(math.hypot(b.x - a.x, b.y - a.y) for a, b in pares)
+        if len(self.observaciones) < 2:
+            return 0.0
+        posiciones = np.asarray([(o.x, o.y) for o in self.observaciones])
+        frames = np.asarray([o.frame for o in self.observaciones])
+        return float(np.linalg.norm(np.diff(posiciones, axis=0), axis=1)[np.diff(frames) == 1].sum())
 
     def calcular_desplazamiento(self) -> float:
         """Distancia en línea recta entre la primera y la última posición."""
@@ -29,17 +33,20 @@ class Trayectoria:
         """Distancia total dividida por el tiempo total observado (m/s)."""
         if len(self.observaciones) < 2:
             return 0.0
-        frames = self.observaciones[-1].frame - self.observaciones[0].frame
-        tiempo = frames / fps
+        frames = np.diff([o.frame for o in self.observaciones])
+        tiempo = float(frames[frames == 1].sum()) / fps
         return self.calcular_distancia_total() / tiempo if tiempo > 0 else 0.0
 
     def calcular_segmentos(
             self, fps: float
         ) -> list[tuple[Observacion, Observacion, float]]:
             """Tramos entre observaciones consecutivas: (inicio, fin, velocidad en m/s)."""
-            segmentos = []
-            for a, b in zip(self.observaciones, self.observaciones[1:]):
-                dt = (b.frame - a.frame) / fps
-                if dt > 0:
-                    segmentos.append((a, b, math.hypot(b.x - a.x, b.y - a.y) / dt))
-            return segmentos
+            if not math.isfinite(fps) or fps <= 0:
+                raise ValueError("FPS debe ser finito y positivo.")
+            if len(self.observaciones) < 2:
+                return []
+            posiciones = np.asarray([(o.x, o.y) for o in self.observaciones])
+            frames = np.diff([o.frame for o in self.observaciones])
+            distancias = np.linalg.norm(np.diff(posiciones, axis=0), axis=1)
+            indices = np.flatnonzero(frames == 1)
+            return [(self.observaciones[i], self.observaciones[i + 1], float(distancias[i] * fps)) for i in indices]

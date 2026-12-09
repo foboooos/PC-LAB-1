@@ -1,0 +1,736 @@
+{
+  "opciones": {
+    "ruta_entrada": "data",
+    "ruta_salida": "results",
+    "fps": null,
+    "geometria": null,
+    "ventana_suavizado_s": 0.5,
+    "ventana_flujo_s": 10.0,
+    "fraccion_ajuste": 0.7,
+    "separacion_s": 2.0,
+    "max_ajuste": 20000,
+    "repeticiones": 7,
+    "celdas": 30
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "versiones": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "experimentos": {
+    "uni_corr_500_01": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -15.6674,
+          8.22855
+        ],
+        "y": [
+          -0.241643,
+          4.99262
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": -3.719425,
+        "direccion": -1,
+        "area_m2": 125.07768693484998
+      },
+      "particion": {
+        "corte_s": 61.775,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 97,
+        "n_peatones_evaluacion": 13,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 19021,
+        "pares_evaluacion": 2028,
+        "pares_usados_ajuste": 19021,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 193.23999582651896,
+          "covarianza": [
+            [
+              0.0005573391320289956,
+              -0.00018467423019006624
+            ],
+            [
+              -0.00018467423019006624,
+              6.474811169184503e-05
+            ]
+          ],
+          "valores_iniciales": [
+            1.3167117341072505,
+            0.04556947143122697
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 7864.891687638491,
+          "covarianza": [
+            [
+              3.3420537648103794e-05,
+              0.000160530566943121,
+              -0.0005849430149307627
+            ],
+            [
+              0.00016053056694312104,
+              0.012955918225807512,
+              -0.053303075756070455
+            ],
+            [
+              -0.0005849430149307627,
+              -0.053303075756070455,
+              0.2303458939153975
+            ]
+          ],
+          "valores_iniciales": [
+            2.12271297127755,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_02": {
+      "fps": 25.0,
+      "geometria": {
+        "x": [
+          -5.5476,
+          4.6579
+        ],
+        "y": [
+          0.1735,
+          4.9196
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": -0.4448500000000002,
+        "direccion": -1,
+        "area_m2": 48.436323550000004
+      },
+      "particion": {
+        "corte_s": 134.176,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 553,
+        "n_peatones_evaluacion": 165,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 115213,
+        "pares_evaluacion": 38684,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 120.60994186493151,
+          "covarianza": [
+            [
+              5.3486514359475215e-05,
+              -3.124410939785404e-05
+            ],
+            [
+              -3.124410939785404e-05,
+              1.905356102213411e-05
+            ]
+          ],
+          "valores_iniciales": [
+            1.062476964193923,
+            0.090057901757255
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 1983.5720353052352,
+          "covarianza": [
+            [
+              1.4914007077850267e-05,
+              6.295925938384331e-05,
+              -0.0001667849603489442
+            ],
+            [
+              6.295925938384331e-05,
+              0.0004152382806043358,
+              -0.001212401946380438
+            ],
+            [
+              -0.0001667849603489442,
+              -0.001212401946380438,
+              0.0036581739297838027
+            ]
+          ],
+          "valores_iniciales": [
+            1.5731292273593467,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_03": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -8.82507,
+          9.4779
+        ],
+        "y": [
+          0.0354197,
+          4.79921
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": 0.3264149999999999,
+        "direccion": 1,
+        "area_m2": 87.191510947191
+      },
+      "particion": {
+        "corte_s": 116.41874999999999,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 633,
+        "n_peatones_evaluacion": 180,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 124017,
+        "pares_evaluacion": 43006,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 113.42189779029204,
+          "covarianza": [
+            [
+              0.00011109492408320669,
+              -8.660568344956379e-05
+            ],
+            [
+              -8.660568344956379e-05,
+              7.007422210569724e-05
+            ]
+          ],
+          "valores_iniciales": [
+            0.6675346088510726,
+            0.2559979511997445
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 2138.014022835305,
+          "covarianza": [
+            [
+              0.00048460277665985675,
+              0.0011542583211709325,
+              -0.0015761956298815459
+            ],
+            [
+              0.0011542583211709325,
+              0.003079025355278658,
+              -0.004403998905018091
+            ],
+            [
+              -0.0015761956298815459,
+              -0.00440399890501809,
+              0.0064412083705848834
+            ]
+          ],
+          "valores_iniciales": [
+            1.4747455443288786,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_04": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -5.82154,
+          7.96485
+        ],
+        "y": [
+          -0.392897,
+          4.85202
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": 1.0716550000000002,
+        "direccion": -1,
+        "area_m2": 72.30847127963
+      },
+      "particion": {
+        "corte_s": 120.4875,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 690,
+        "n_peatones_evaluacion": 88,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 179794,
+        "pares_evaluacion": 33429,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 107.77525323644485,
+          "covarianza": [
+            [
+              9.107737082616324e-05,
+              -8.431378781774854e-05
+            ],
+            [
+              -8.431378781774854e-05,
+              8.101436812477798e-05
+            ]
+          ],
+          "valores_iniciales": [
+            0.1940304012951436,
+            0.5386745545172209
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 1309.6683424981293,
+          "covarianza": [
+            [
+              0.0021496145714806226,
+              0.0017954692451810095,
+              -0.0012129638833031687
+            ],
+            [
+              0.0017954692451810092,
+              0.0016469545924455385,
+              -0.0011691674852766167
+            ],
+            [
+              -0.0012129638833031687,
+              -0.0011691674852766169,
+              0.0008575254226149776
+            ]
+          ],
+          "valores_iniciales": [
+            1.2901618236319903,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_05": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -5.42547,
+          7.17304
+        ],
+        "y": [
+          -0.409996,
+          5.1017
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": 0.8737850000000003,
+        "direccion": 1,
+        "area_m2": 69.43915717296001
+      },
+      "particion": {
+        "corte_s": 118.08125,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 678,
+        "n_peatones_evaluacion": 118,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 182275,
+        "pares_evaluacion": 37130,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 124.88975172981446,
+          "covarianza": [
+            [
+              0.00016735746838203628,
+              -0.00015930782999508592
+            ],
+            [
+              -0.00015930782999508592,
+              0.00015658666658356074
+            ]
+          ],
+          "valores_iniciales": [
+            0.21292657321956945,
+            0.4919295014142126
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 10446.660589730358,
+          "covarianza": [
+            [
+              0.07518346009429384,
+              0.04063637173325317,
+              -0.02193788437736493
+            ],
+            [
+              0.04063637173325317,
+              0.0228217738008903,
+              -0.012635458108701668
+            ],
+            [
+              -0.02193788437736493,
+              -0.012635458108701668,
+              0.007125627120662175
+            ]
+          ],
+          "valores_iniciales": [
+            1.2347056539074468,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_06": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -10.9992,
+          6.13992
+        ],
+        "y": [
+          -0.00780258,
+          4.91214
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": -2.42964,
+        "direccion": -1,
+        "area_m2": 84.32348627172959
+      },
+      "particion": {
+        "corte_s": 123.37499999999999,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 676,
+        "n_peatones_evaluacion": 127,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 220653,
+        "pares_evaluacion": 48036,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 82.37894888152053,
+          "covarianza": [
+            [
+              8.337265922847734e-05,
+              -8.021103518405177e-05
+            ],
+            [
+              -8.021103518405177e-05,
+              8.10098324569804e-05
+            ]
+          ],
+          "valores_iniciales": [
+            0.12511506439723666,
+            0.5340987132195175
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 328.36605842352213,
+          "covarianza": [
+            [
+              0.00041816695158360047,
+              0.00039664971700300065,
+              -0.00023559761312536722
+            ],
+            [
+              0.00039664971700300065,
+              0.0004683044267867541,
+              -0.0003055810898992287
+            ],
+            [
+              -0.00023559761312536722,
+              -0.00030558108989922877,
+              0.00021195751938651576
+            ]
+          ],
+          "valores_iniciales": [
+            1.2226590152043635,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_07": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -6.18264,
+          8.20183
+        ],
+        "y": [
+          0.105907,
+          4.97775
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": 1.0095949999999996,
+        "direccion": 1,
+        "area_m2": 70.07887947821
+      },
+      "particion": {
+        "corte_s": 147.04375,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 673,
+        "n_peatones_evaluacion": 123,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 261922,
+        "pares_evaluacion": 55471,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 97.85938512892942,
+          "covarianza": [
+            [
+              6.756771802783622e-05,
+              -7.220248772667805e-05
+            ],
+            [
+              -7.220248772667805e-05,
+              8.039976825327468e-05
+            ]
+          ],
+          "valores_iniciales": [
+            -0.059717368737546545,
+            0.6384151089207637
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 1215.3814982570484,
+          "covarianza": [
+            [
+              0.0025722043148381987,
+              0.0015774977840047164,
+              -0.0006252619780592683
+            ],
+            [
+              0.0015774977840047164,
+              0.0011018730092993826,
+              -0.0004670368746206899
+            ],
+            [
+              -0.0006252619780592683,
+              -0.0004670368746206899,
+              0.00020832410353312372
+            ]
+          ],
+          "valores_iniciales": [
+            1.0354669900795193,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_08": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -9.65669,
+          6.96815
+        ],
+        "y": [
+          0.0217762,
+          4.92904
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": -1.3442699999999999,
+        "direccion": -1,
+        "area_m2": 81.58247551279199
+      },
+      "particion": {
+        "corte_s": 154.2625,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 577,
+        "n_peatones_evaluacion": 202,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 310122,
+        "pares_evaluacion": 73895,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 79.35358242869637,
+          "covarianza": [
+            [
+              7.197282763581613e-05,
+              -8.039205322768598e-05
+            ],
+            [
+              -8.039205322768598e-05,
+              9.453017855061165e-05
+            ]
+          ],
+          "valores_iniciales": [
+            -0.17864974294702313,
+            0.6698335452679054
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 400.40934811050533,
+          "covarianza": [
+            [
+              0.0009133485162939156,
+              0.0005691509711457193,
+              -0.00014964135171350505
+            ],
+            [
+              0.0005691509711457193,
+              0.00046086265468808297,
+              -0.00013833982382058168
+            ],
+            [
+              -0.00014964135171350505,
+              -0.00013833982382058162,
+              4.7646324093057496e-05
+            ]
+          ],
+          "valores_iniciales": [
+            0.9738344513163737,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    },
+    "uni_corr_500_09": {
+      "fps": 16.0,
+      "geometria": {
+        "x": [
+          -7.76233,
+          7.43768
+        ],
+        "y": [
+          -2.54723,
+          5.08648
+        ],
+        "fuente": "estimacion_rectangulo_observado",
+        "eje": "x",
+        "linea": -0.16232500000000005,
+        "direccion": 1,
+        "area_m2": 116.0324683371
+      },
+      "particion": {
+        "corte_s": 210.39374999999998,
+        "separacion_s": 2.0,
+        "n_peatones_ajuste": 244,
+        "n_peatones_evaluacion": 51,
+        "estrategia": "bloques temporales con trayectorias completas, por experimento",
+        "pares_ajuste": 211405,
+        "pares_evaluacion": 30048,
+        "pares_usados_ajuste": 20000,
+        "seleccion": "índices equiespaciados en orden peatón/frame; sin datos reservados"
+      },
+      "modelos": [
+        {
+          "modelo": "lineal",
+          "estado": "ajustado",
+          "condicion_covarianza": 47.39180087861659,
+          "covarianza": [
+            [
+              4.187844796462809e-05,
+              -4.6838768213997916e-05
+            ],
+            [
+              -4.6838768213997916e-05,
+              5.7123064286954796e-05
+            ]
+          ],
+          "valores_iniciales": [
+            -0.2789007630253934,
+            0.6438530148144361
+          ],
+          "advertencias": []
+        },
+        {
+          "modelo": "weidmann",
+          "estado": "ajustado",
+          "condicion_covarianza": 118377.92062006639,
+          "covarianza": [
+            [
+              0.877349311470489,
+              0.03451525727741806,
+              -0.00503139539166435
+            ],
+            [
+              0.03451525727741806,
+              0.001666911781680424,
+              -0.00027422260729171916
+            ],
+            [
+              -0.0050313953916643495,
+              -0.00027422260729171916,
+              5.55696685552123e-05
+            ]
+          ],
+          "valores_iniciales": [
+            0.8721037021386145,
+            1.0,
+            0.2
+          ],
+          "advertencias": []
+        }
+      ]
+    }
+  }
+}

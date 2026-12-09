@@ -37,7 +37,7 @@ class ComparacionExperimentos(
         """Agrega al experimento su resumen (lo que pide la sección 5.7)."""
         individuales = list(experimento.resultados_individuales.values())
         def promedio(clave: str) -> float:
-            return mean(r[clave] for r in individuales)
+            return mean(r[clave] for r in individuales) if individuales else float("nan")
 
         filas = [
             f for f in experimento.serie_densidad
@@ -55,6 +55,12 @@ class ComparacionExperimentos(
                 [f["velocidad_media_m_s"] for f in filas],
             ),
         })
+        if not experimento.estadisticas.empty:
+            import pandas as pd
+            from .numerico import descriptivos
+            fila = {"unidad": "media_por_peaton", "id_peaton": None,
+                    **descriptivos([r["velocidad_media_m_s"] for r in individuales])}
+            experimento.estadisticas = pd.concat([experimento.estadisticas, pd.DataFrame([fila])], ignore_index=True)
 
     def _comparar(self, experimentos: list[Experimento]) -> dict[str, float]:
         """Relaciones entre experimentos (densidad, velocidad y flujo)."""

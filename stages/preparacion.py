@@ -1,75 +1,70 @@
 """Etapa de preparación de observaciones y trayectorias."""
 
-import math
+import numpy as np
+import pandas as pd
 
 from models.experimento import Experimento
 from models.observacion import Observacion
 from models.trayectoria import Trayectoria
 from pipeline.contexto import ContextoPipeline
 from pipeline.etapa import EtapaPipeline
+from .carga import COLUMNAS
 
 
 class PreparacionTrayectorias(EtapaPipeline[list[Experimento], list[Experimento]]):
-    """Agrupa validación, organización y reconstrucción de trayectorias."""
-
     def ejecutar(
-        self,
-        entrada: list[Experimento],
-        contexto: ContextoPipeline,
+        self, entrada: list[Experimento], contexto: ContextoPipeline,
     ) -> list[Experimento]:
-        """Prepara las observaciones y trayectorias de cada experimento."""
         for experimento in entrada:
-            total = len(experimento.observaciones)
-            validas = self._validar_observaciones(experimento.observaciones)
-            organizadas = self._organizar_observaciones(validas)
-
-            experimento.observaciones = validas
-            experimento.trayectorias = self._reconstruir_trayectorias(organizadas)
-
-            print(
-                f"  {experimento.nombre}: {len(validas)}/{total} observaciones válidas, "
-                f"{len(experimento.trayectorias)} peatones"
+            datos = experimento.datos.copy()
+            if datos.empty:
+                raise ValueError(f"{experimento.nombre}: no hay datos para preparar.")
+            validacion = experimento.validacion
+            rechazos = validacion.setdefault("rechazos", [])
+            finitos = np.isfinite(datos[COLUMNAS].to_numpy()).all(axis=1)
+            enteros = (
+                datos[["id_peaton", "frame"]].ge(0).all(axis=1)
+                & datos[["id_peaton", "frame"]].lt(2**63).all(axis=1)
+                & datos[["id_peaton", "frame"]].mod(1).eq(0).all(axis=1)
             )
+            validas = finitos & enteros
+            rechazos.extend(
+                {"linea": int(linea), "motivo": "valor_invalido"}
+                for linea in datos.loc[~validas, "linea"]
+            )
+            datos = datos.loc[validas].copy()
+            datos[["id_peaton", "frame"]] = datos[["id_peaton", "frame"]].astype("int64")
+            cambios = datos.groupby("id_peaton", sort=False)["frame"].diff()
+            validacion["retrocesos_orden_original"] = int(cambios.lt(0).sum())
+            claves = ["id_peaton", "frame"]
+            duplicadas = datos.duplicated(claves, keep="first")
+            variaciones = datos.groupby(claves, sort=False)[["x", "y", "z"]].transform("nunique")
+            conflictivas = variaciones.gt(1).any(axis=1)
+            validacion["claves_conflictivas"] = int(datos.loc[conflictivas, claves].drop_duplicates().shape[0])
+            descartadas = conflictivas | duplicadas
+            rechazos.extend(
+                {"linea": int(linea), "motivo": "duplicado_conflictivo" if conflicto else "duplicado_identico"}
+                for linea, conflicto in zip(datos.loc[descartadas, "linea"], conflictivas.loc[descartadas])
+            )
+            datos = datos.loc[~descartadas].sort_values(claves, kind="stable").reset_index(drop=True)
+            if datos.empty:
+                raise ValueError(f"{experimento.nombre}: no quedan observaciones válidas.")
+            diferencias = datos.groupby("id_peaton", sort=False)["frame"].diff()
+            huecos = diferencias.gt(1)
+            datos["salto_frames"] = huecos
+            validacion["intervalos_con_huecos"] = int(huecos.sum())
+            validacion["frames_faltantes"] = int((diferencias.loc[huecos] - 1).sum())
+            validacion["filas_validas"] = len(datos)
+            validacion["filas_rechazadas"] = len(rechazos)
+            cantidades = datos.groupby("id_peaton").size()
+            validacion["trayectorias_insuficientes"] = int(cantidades.lt(2).sum())
+            if not cantidades.ge(2).any():
+                raise ValueError(f"{experimento.nombre}: ninguna trayectoria tiene dos observaciones.")
+            datos["tiempo_s"] = (datos["frame"] - datos["frame"].min()) / experimento.fps
+            experimento.datos = datos
+            observaciones = [Observacion(*fila) for fila in datos[COLUMNAS].itertuples(index=False, name=None)]
+            experimento.observaciones = observaciones
+            grupos = pd.Series(observaciones).groupby(datos["id_peaton"], sort=False)
+            experimento.trayectorias = [Trayectoria(int(id_peaton), list(grupo)) for id_peaton, grupo in grupos]
+            print(f"  {experimento.nombre}: {len(datos)} válidas, {len(rechazos)} rechazadas, {int(huecos.sum())} huecos")
         return entrada
-
-    def _validar_observaciones(
-        self,
-        observaciones: list[Observacion],
-    ) -> list[Observacion]:
-        """Valida que las observaciones cumplan con todos su campos, sin repetirse y sin valores nulos."""
-
-        validas_basicas = filter(
-            lambda o: math.isfinite(o.x) and math.isfinite(o.y) and o.frame != 0,
-            observaciones,
-        )
-        vistos = set()
-        validas = []
-        for o in validas_basicas:
-            clave = (o.id_peaton, o.frame)
-            if clave not in vistos:
-                vistos.add(clave)
-                validas.append(o)
-        return validas
-
-    def _organizar_observaciones(
-        self,
-        observaciones: list[Observacion],
-    ) -> dict[int, list[Observacion]]:
-        """Agrupa por peatón y ordena cada grupo por frame."""
-        grupos: dict[int, list[Observacion]] = {}
-        for o in observaciones:
-            grupos.setdefault(o.id_peaton, []).append(o)
-        return {
-            id_peaton: sorted(lista, key=lambda o: o.frame)
-            for id_peaton, lista in sorted(grupos.items())
-        }
-
-    def _reconstruir_trayectorias(
-        self,
-        observaciones_organizadas: dict[int, list[Observacion]],
-    ) -> list[Trayectoria]:
-        """Crea una Trayectoria por cada peatón."""
-        return [
-            Trayectoria(id_peaton, lista)
-            for id_peaton, lista in observaciones_organizadas.items()
-        ]
